@@ -69,7 +69,7 @@ Steps
 
 Clone the repository
 
-git clone https://github.com/yourusername/moyo-oms.git
+git clone https://github.com/Vhutshilo0/moyo-oms.git
 cd moyo-oms
 
 
