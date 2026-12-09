@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MOYO Order Management</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="wordmark" href="#orders">MOYO <span>Order Management</span></a>
+    </div>
+    <nav class="wrap tabs" id="tabs">
+      <a href="#orders" data-route="orders">Orders</a>
+      <a href="#new-order" data-route="new-order">New order</a>
+      <a href="#stock" data-route="stock">Stock</a>
+      <a href="#prices" data-route="prices">Prices</a>
+      <a href="#vendors" data-route="vendors">Vendors</a>
+      <a href="#outbox" data-route="outbox">Event outbox</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div id="flash"></div>
+    <div id="page"><p class="muted">Loading...</p></div>
+  </main>
+
+  <footer class="wrap footer">
+    MOYO OMS &middot; <a href="/api">API status</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

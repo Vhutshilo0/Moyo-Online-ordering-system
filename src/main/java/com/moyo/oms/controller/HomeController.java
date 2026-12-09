@@ -5,8 +5,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class HomeController {
-   @GetMapping({"/"})
+   // "/" now serves the web UI from static/index.html; this is a plain API health check.
+   @GetMapping({"/api"})
    public String home() {
-      return "\ud83d\ude80 OMS API is running. Try POST /api/events/order-created";
+      return "OMS API is running. Try POST /api/order-events";
    }
 }

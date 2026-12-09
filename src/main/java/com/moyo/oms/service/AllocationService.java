@@ -30,7 +30,11 @@ public class AllocationService {
    private final ObjectMapper objectMapper;
 
    private String mapProductCode(String shortCode) {
-      return shortCode != null && shortCode.startsWith("P") ? "PROD-" + shortCode.substring(1) : shortCode;
+      // "P1" is shorthand for "PROD-1"; codes already in full form pass through unchanged.
+      if (shortCode == null || shortCode.startsWith("PROD-") || !shortCode.startsWith("P")) {
+         return shortCode;
+      }
+      return "PROD-" + shortCode.substring(1);
    }
 
    public Order createAndAllocateOrder(List<OrderLineItem> items) {

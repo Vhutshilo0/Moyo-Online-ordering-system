@@ -1,0 +1,268 @@
+/* MOYO OMS: plain, bold, no frills. */
+
+* { box-sizing: border-box; }
+
+html { background: #fff; }
+
+body {
+  margin: 0;
+  color: #222;
+  font: 14px/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+a { color: #1a55a6; }
+a:hover { color: #c8102e; }
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.muted { color: #777; }
+.mono { font-family: Menlo, Consolas, "Courier New", monospace; font-size: 13px; }
+.num { text-align: right; white-space: nowrap; }
+
+/* ---------- Masthead ---------- */
+
+.masthead {
+  background: #111;
+  border-bottom: 4px solid #c8102e;
+}
+
+.masthead-inner { padding-top: 18px; padding-bottom: 14px; }
+
+.wordmark {
+  color: #fff;
+  font-size: 26px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-decoration: none;
+}
+.wordmark:hover { color: #fff; }
+.wordmark span {
+  margin-left: 8px;
+  color: #999;
+  font-size: 15px;
+  font-weight: normal;
+  letter-spacing: 0;
+}
+
+.tabs { display: flex; flex-wrap: wrap; gap: 2px; }
+
+.tabs a {
+  padding: 9px 16px 8px;
+  color: #ddd;
+  font-weight: bold;
+  text-decoration: none;
+  background: #2a2a2a;
+}
+.tabs a:hover { color: #fff; background: #3a3a3a; }
+.tabs a.active { color: #fff; background: #c8102e; }
+
+/* ---------- Page ---------- */
+
+main.wrap { padding-top: 28px; padding-bottom: 40px; min-height: 60vh; }
+
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+  padding-bottom: 8px;
+  border-bottom: 3px solid #111;
+}
+
+h1 { margin: 0; font-size: 26px; line-height: 1.1; }
+h2 { margin: 28px 0 10px; font-size: 17px; }
+
+.intro { margin: -6px 0 18px; color: #555; max-width: 720px; }
+
+/* ---------- Summary numbers ---------- */
+
+.stats {
+  display: flex;
+  margin: 0 0 24px;
+  border: 1px solid #ccc;
+}
+.stat {
+  flex: 1;
+  padding: 12px 16px;
+  border-right: 1px solid #ccc;
+}
+.stat:last-child { border-right: 0; }
+.stat b { display: block; font-size: 28px; line-height: 1.1; }
+.stat span { color: #666; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* ---------- Tables ---------- */
+
+table.grid {
+  width: 100%;
+  border-collapse: collapse;
+}
+.grid th {
+  padding: 8px 10px;
+  text-align: left;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: #eee;
+  border-bottom: 2px solid #111;
+}
+.grid td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #ddd;
+  vertical-align: top;
+}
+.grid tbody tr:nth-child(even) > td { background: #f8f8f8; }
+.grid tr.clickable { cursor: pointer; }
+.grid tr.clickable:hover > td { background: #fff7d6; }
+.grid tr.detail > td { background: #fafafa; padding: 0 10px 14px 34px; }
+.grid .grid { margin-top: 6px; background: #fff; }
+.grid .grid th { background: #f2f2f2; border-bottom-width: 1px; }
+
+.empty {
+  padding: 22px;
+  text-align: center;
+  color: #666;
+  border: 1px dashed #bbb;
+}
+
+/* ---------- Status labels ---------- */
+
+.tag {
+  display: inline-block;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+.tag-pending { background: #ffd400; color: #111; }
+.tag-sent,
+.tag-ok { background: #1e7e34; color: #fff; }
+.tag-bad { background: #c8102e; color: #fff; }
+.tag-part { background: #e8710a; color: #fff; }
+
+/* ---------- Flash messages ---------- */
+
+.flash {
+  margin: 0 0 18px;
+  padding: 10px 14px;
+  font-weight: bold;
+  border: 1px solid;
+  border-left-width: 6px;
+}
+.flash-ok { background: #eaf6ec; border-color: #1e7e34; color: #14501f; }
+.flash-err { background: #fdecee; border-color: #c8102e; color: #7d0a1d; }
+.flash-info { background: #fff8cc; border-color: #d9b800; color: #5c4d00; }
+
+/* ---------- Forms ---------- */
+
+.form-box {
+  margin: 0 0 24px;
+  padding: 16px;
+  background: #f4f4f4;
+  border: 1px solid #ccc;
+}
+.form-box h2 { margin-top: 0; }
+
+.fields { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+
+.field { display: flex; flex-direction: column; }
+.field label {
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: bold;
+}
+.field small { margin-top: 3px; color: #777; font-size: 12px; }
+
+input, select {
+  padding: 6px 8px;
+  font: inherit;
+  color: #222;
+  background: #fff;
+  border: 1px solid #999;
+  border-radius: 2px;
+}
+input:focus, select:focus { outline: 2px solid #111; outline-offset: -1px; }
+input.w-sm { width: 100px; }
+input.w-md { width: 180px; }
+input.w-lg { width: 260px; }
+select { min-width: 180px; }
+
+.btn {
+  display: inline-block;
+  padding: 7px 16px;
+  font: inherit;
+  font-weight: bold;
+  color: #fff;
+  text-decoration: none;
+  background: #c8102e;
+  border: 1px solid #9e0c24;
+  border-radius: 2px;
+  cursor: pointer;
+}
+.btn:hover { color: #fff; background: #a50d26; }
+.btn:disabled { background: #999; border-color: #888; cursor: default; }
+
+.btn-plain {
+  color: #222;
+  background: #fff;
+  border-color: #999;
+}
+.btn-plain:hover { color: #222; background: #eee; }
+
+.btn-link {
+  padding: 0;
+  font: inherit;
+  color: #c8102e;
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Order lines editor */
+.lines { width: auto; margin-bottom: 12px; }
+.lines td { background: transparent !important; border-bottom: 0; padding: 4px 10px 4px 0; }
+.lines th { background: transparent; border-bottom: 1px solid #999; padding-left: 0; }
+
+/* ---------- Getting started ---------- */
+
+.steps { margin: 0 0 24px; padding: 14px 18px; border: 2px solid #111; }
+.steps h2 { margin: 0 0 6px; }
+.steps ol { margin: 0; padding-left: 20px; }
+.steps li { margin: 3px 0; }
+.steps li.done { color: #888; text-decoration: line-through; }
+
+/* ---------- Payload viewer ---------- */
+
+pre.payload {
+  margin: 6px 0 0;
+  padding: 10px;
+  max-height: 320px;
+  overflow: auto;
+  font-size: 12px;
+  background: #111;
+  color: #e6e6e6;
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  padding-top: 14px;
+  padding-bottom: 30px;
+  color: #888;
+  font-size: 12px;
+  border-top: 1px solid #ddd;
+}
+
+@media (max-width: 640px) {
+  .stats { flex-direction: column; }
+  .stat { border-right: 0; border-bottom: 1px solid #ccc; }
+  .page-head { flex-direction: column; align-items: flex-start; }
+  .grid { font-size: 13px; }
+}

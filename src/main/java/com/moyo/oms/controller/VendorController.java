@@ -11,7 +11,10 @@ import com.moyo.oms.repo.PriceRepo;
 import com.moyo.oms.repo.VendorRepo;
 import jakarta.validation.Valid;
 import java.net.URI;
+import java.util.List;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -29,6 +32,11 @@ public class VendorController {
       this.vendorRepo = vendorRepo;
       this.priceRepo = priceRepo;
       this.inventoryRepo = inventoryRepo;
+   }
+
+   @GetMapping
+   public List<Vendor> listVendors() {
+      return this.vendorRepo.findAll(Sort.by("name"));
    }
 
    @PostMapping
