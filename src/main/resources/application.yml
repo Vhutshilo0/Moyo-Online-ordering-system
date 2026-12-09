@@ -21,3 +21,9 @@ spring:
 
 server:
   port: ${PORT:8080}
+
+oms:
+  outbox:
+    topic: ${OUTBOX_TOPIC:order-events}
+    poll-interval-ms: 5000
+    send-timeout-ms: 20000
